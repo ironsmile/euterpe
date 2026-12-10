@@ -1,0 +1,30 @@
+name: Periodic Vulncheck
+# This pipeline runs its jobs periodically. It checks for any new vulnerabilities
+# found in the code's dependencies. It is a much better check than the Github's
+# dependabot which has huge amount of false positives. Here the `govulncheck` is ran
+# instead. It warns only about vulnerabilities which actually affect the code.
+
+on:
+  schedule:
+    - cron: "43 5 * * 3"
+
+jobs:
+
+  vulncheck:
+    name: Run Vulnerability Checks
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Check out code
+      uses: actions/checkout@v3
+
+    - name: Set up Go
+      uses: actions/setup-go@v4
+      with:
+        go-version: 'stable'
+        check-latest: true
+      id: go
+
+    - name: Run Govulncheck
+      id: govulncheck
+      uses: golang/govulncheck-action@v1
