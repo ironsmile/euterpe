@@ -33,6 +33,13 @@ jobs:
       with:
         version: v2.15.0
 
+    - name: Govulncheck
+      id: govulncheck
+      uses: golang/govulncheck-action@v1
+      # Do no completely block the pipeline for this. Any vulnchecks will be fixed as
+      # part of the scheduled pipelines.
+      continue-on-error: true
+
     - name: Build Docker image
       uses: docker/build-push-action@ad44023a93711e3deb337508980b4b5e9bcdc5dc
       with:
