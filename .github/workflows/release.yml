@@ -33,7 +33,7 @@ jobs:
         ./tools/build
 
     - name: Upload Linux (amd64) Artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: linux-amd64
         path: dist/euterpe_*.tar.gz
@@ -64,7 +64,7 @@ jobs:
         mv dist/euterpe_*linux*.tar.gz "dist/euterpe_${version}_ubuntu24.04_amd64.tar.gz"
 
     - name: Upload Ubuntu 24.04 (amd64) Artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ubuntu2404-amd64
         path: dist/euterpe_*.tar.gz
@@ -95,7 +95,7 @@ jobs:
         ./tools/build
 
     - name: Upload macOS (arm64) Artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: macos-arm64
         path: dist/euterpe_*.tar.gz
