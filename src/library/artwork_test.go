@@ -5,16 +5,22 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"image"
+	"image/color"
+	"image/png"
 	"io"
 	"path"
+	"strings"
 	"testing"
 	"testing/fstest"
 	"time"
 
 	"github.com/ironsmile/euterpe/src/art"
 	"github.com/ironsmile/euterpe/src/art/artfakes"
+	"github.com/ironsmile/euterpe/src/assert"
 	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/scaler/scalerfakes"
+	"golang.org/x/image/draw"
 )
 
 // TestFindAndSaveAlbumArtwork checks that album artwork is stored and then searches
@@ -24,12 +30,18 @@ import (
 //   - Then the file system
 //   - Finally make an request with the art.Finder
 func TestFindAndSaveAlbumArtwork(t *testing.T) {
+	bigImage, err := getGreenPNG(400, 400)
+	assert.NilErr(t, err, "could not encode big image")
+
+	secondBigImage, err := getGreenPNG(500, 500)
+	assert.NilErr(t, err, "could not encode second big image")
+
+	smallImage, err := getGreenPNG(150, 150)
+	assert.NilErr(t, err, "could not encode small image")
+
 	var (
-		bigImage       = []byte("big-image-is-really-bigger-than-the-small")
-		secondBigImage = []byte("second-album-original-image")
-		smallImage     = []byte("small-image")
-		ctx            = t.Context()
-		mediaFile      = MockMedia{
+		ctx       = t.Context()
+		mediaFile = MockMedia{
 			artist: "Testy Testov",
 			album:  "The Test Strikes Back",
 			title:  "One Final Bug",
@@ -289,6 +301,64 @@ func TestFindAndSaveAlbumArtwork(t *testing.T) {
 	}
 }
 
+// TestSaveArtworkLimits asserts that the SaveAlbumArtwork and SaveArtistImage methods
+// enforce the size limits for uploading album artworks and artist images.
+func TestSaveArtworkLimits(t *testing.T) {
+	ctx := t.Context()
+	testCfg := config.GetDefault()
+	testCfg.MaxArtworkUploadSize = 10 * 1024
+	testCfg.MaxArtworkPixels = 200 * 200
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
+	if err != nil {
+		t.Fatal(err.Error())
+	}
+
+	if err := lib.Initialize(); err != nil {
+		t.Fatalf("Initializing library: %s", err)
+	}
+
+	defer func() { _ = lib.Truncate() }()
+
+	// artwork is bigger than the limit for artwork file size.
+	var artwork bytes.Buffer
+	artwork.WriteString(strings.Repeat("1234567890", 5*1024))
+
+	err = lib.SaveAlbumArtwork(ctx, 12, &artwork)
+	if !errors.Is(err, ErrArtworkTooBig) {
+		t.Logf("SaveAlbumArtwork error: %s", err)
+		t.Errorf("album artwork file size limit not enforced")
+	}
+
+	err = lib.SaveArtistImage(ctx, 12, &artwork)
+	if !errors.Is(err, ErrArtworkTooBig) {
+		t.Logf("SaveArtistImage error: %s", err)
+		t.Errorf("artist image file size limit not enforced")
+	}
+
+	// dst is configured to have more pixels than allowed by the library configuration.
+	dst := getGreenImage(400, 400)
+
+	artwork.Reset()
+	err = png.Encode(&artwork, dst)
+	assert.NilErr(t, err, "failed to encode testing artwork PNG")
+
+	err = lib.SaveAlbumArtwork(ctx, 16, &artwork)
+	if !errors.Is(err, ErrArtworkTooBig) {
+		t.Logf("SaveAlbumArtwork error: %s", err)
+		t.Errorf("album artwork file pixels limit not enforced")
+	}
+
+	artwork.Reset()
+	err = png.Encode(&artwork, dst)
+	assert.NilErr(t, err, "failed to encode testing artwork PNG")
+
+	err = lib.SaveArtistImage(ctx, 16, &artwork)
+	if !errors.Is(err, ErrArtworkTooBig) {
+		t.Logf("SaveArtistImage error: %s", err)
+		t.Errorf("artist image file pixels limit not enforced")
+	}
+}
+
 func assertAlbumImage(
 	t *testing.T,
 	lib *LocalLibrary,
@@ -296,6 +366,7 @@ func assertAlbumImage(
 	size ImageSize,
 	expectedImage []byte,
 ) {
+	t.Helper()
 	ctx := t.Context()
 
 	foundImg, err := lib.FindAndSaveAlbumArtwork(ctx, albumID, size)
@@ -311,4 +382,22 @@ func assertAlbumImage(
 	if !bytes.Equal(expectedImage, foundImgBytes) {
 		t.Errorf("expected image `%s` but got `%s`", expectedImage, foundImgBytes)
 	}
+}
+
+func getGreenImage(width, height int) image.Image {
+	dst := image.NewRGBA(image.Rect(0, 0, width, height))
+	green := image.NewUniform(color.RGBA{0x00, 0x1f, 0x00, 0xff})
+	draw.Copy(dst, image.Point{}, green, dst.Bounds(), draw.Src, nil)
+
+	return dst
+}
+
+func getGreenPNG(width, height int) ([]byte, error) {
+	var buff bytes.Buffer
+	img := getGreenImage(width, height)
+	if err := png.Encode(&buff, img); err != nil {
+		return nil, err
+	}
+
+	return buff.Bytes(), nil
 }

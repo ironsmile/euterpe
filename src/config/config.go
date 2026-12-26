@@ -43,33 +43,37 @@ func init() {
 // defaultConfig contains all the default values for the Euterpe configuration. Users
 // can overwrite values here with their user's configuration.
 var defaultConfig = Config{
-	Listen:         defaultlistAddress,
-	LogFile:        "euterpe.log",
-	SqliteDatabase: "euterpe.db",
-	Gzip:           true,
-	ReadTimeout:    15,
-	WriteTimeout:   1200,
-	MaxHeadersSize: 1048576,
+	Listen:               defaultlistAddress,
+	LogFile:              "euterpe.log",
+	SqliteDatabase:       "euterpe.db",
+	Gzip:                 true,
+	ReadTimeout:          15,
+	WriteTimeout:         1200,
+	MaxHeadersSize:       1048576,
+	MaxArtworkUploadSize: 5 * 1024 * 1024, // 5 MB
+	MaxArtworkPixels:     16777216,        // 4K x 4K pixels
 }
 
 // Config contains representation for everything in config.json
 type Config struct {
-	Listen           string      `json:"listen,omitempty"`
-	SSL              bool        `json:"ssl,omitempty"`
-	SSLCertificate   Cert        `json:"ssl_certificate,omitempty"`
-	Auth             bool        `json:"basic_authenticate,omitempty"`
-	Authenticate     Auth        `json:"authentication,omitempty"`
-	Libraries        []string    `json:"libraries,omitempty"`
-	LibraryScan      ScanSection `json:"library_scan,omitempty"`
-	LogFile          string      `json:"log_file,omitempty"`
-	SqliteDatabase   string      `json:"sqlite_database,omitempty"`
-	Gzip             bool        `json:"gzip,omitempty"`
-	ReadTimeout      int         `json:"read_timeout,omitempty"`
-	WriteTimeout     int         `json:"write_timeout,omitempty"`
-	MaxHeadersSize   int         `json:"max_header_bytes,omitempty"`
-	DownloadArtwork  bool        `json:"download_artwork,omitempty"`
-	DiscogsAuthToken string      `json:"discogs_auth_token,omitempty"`
-	AccessLog        bool        `json:"access_log,omitempty"`
+	Listen               string      `json:"listen,omitempty"`
+	SSL                  bool        `json:"ssl,omitempty"`
+	SSLCertificate       Cert        `json:"ssl_certificate,omitempty"`
+	Auth                 bool        `json:"basic_authenticate,omitempty"`
+	Authenticate         Auth        `json:"authentication,omitempty"`
+	Libraries            []string    `json:"libraries,omitempty"`
+	LibraryScan          ScanSection `json:"library_scan,omitempty"`
+	LogFile              string      `json:"log_file,omitempty"`
+	SqliteDatabase       string      `json:"sqlite_database,omitempty"`
+	Gzip                 bool        `json:"gzip,omitempty"`
+	ReadTimeout          int         `json:"read_timeout,omitempty"`
+	WriteTimeout         int         `json:"write_timeout,omitempty"`
+	MaxHeadersSize       int         `json:"max_header_bytes,omitempty"`
+	DownloadArtwork      bool        `json:"download_artwork,omitempty"`
+	DiscogsAuthToken     string      `json:"discogs_auth_token,omitempty"`
+	AccessLog            bool        `json:"access_log,omitempty"`
+	MaxArtworkUploadSize int64       `json:"max_artwork_upload_size,omitempty"`
+	MaxArtworkPixels     int64       `json:"max_artwork_pixels,omitempty"`
 }
 
 // ScanSection is used for merging the two configs. Its purpose is to essentially

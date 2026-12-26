@@ -12,6 +12,7 @@ import (
 
 	"github.com/ironsmile/euterpe/src/art"
 	"github.com/ironsmile/euterpe/src/art/artfakes"
+	"github.com/ironsmile/euterpe/src/assert"
 	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/scaler/scalerfakes"
 )
@@ -20,12 +21,18 @@ import (
 // image method is using the library's art.Finder with the correct arguments and
 // returns the desired artist image.
 func TestLocalLibraryFindAndSaveArtistImage(t *testing.T) {
+	bigImage, err := getGreenPNG(400, 400)
+	assert.NilErr(t, err, "could not encode big image")
+
+	secondBigImage, err := getGreenPNG(500, 500)
+	assert.NilErr(t, err, "could not encode second big image")
+
+	smallImage, err := getGreenPNG(150, 150)
+	assert.NilErr(t, err, "could not encode small image")
+
 	var (
-		bigImage       = []byte("big-image-is-really-bigger-than-the-small")
-		secondBigImage = []byte("second-artist-original-image")
-		smallImage     = []byte("small-image")
-		ctx            = t.Context()
-		mediaFile      = MockMedia{
+		ctx       = t.Context()
+		mediaFile = MockMedia{
 			artist: "Testy Testov",
 			album:  "The Test Strikes Back",
 			title:  "One Final Bug",

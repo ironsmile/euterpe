@@ -143,6 +143,13 @@ type LocalLibrary struct {
 
 	imageScaler scaler.Scaler
 
+	// maxArtworkFileSize is the maximum artwork size in bytes accepted for saving into
+	// the database.
+	maxArtworkFileSize int64
+	// maxArtworkPixels is the maximum artwork size in number of pixels which will be
+	// allowed to be stored in the database.
+	maxArtworkPixels int64
+
 	// cleanupLock is used to secure a thread safe access to the runningCleanup property.
 	cleanupLock *sync.RWMutex
 
@@ -1592,6 +1599,8 @@ func NewLocalLibrary(
 	lib.sqlFilesFS = sqlFilesFS
 	lib.fs = &osFS{}
 	lib.ScanConfig = cfg.LibraryScan
+	lib.maxArtworkFileSize = cfg.MaxArtworkUploadSize
+	lib.maxArtworkPixels = cfg.MaxArtworkPixels
 
 	libContext, cancelFunc := context.WithCancel(ctx)
 

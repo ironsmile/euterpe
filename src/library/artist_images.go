@@ -1,10 +1,12 @@
 package library
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"errors"
 	"fmt"
+	"image"
 	"io"
 	"log"
 	"time"
@@ -349,7 +351,7 @@ func (lib *LocalLibrary) SaveArtistImage(
 	artistID int64,
 	r io.Reader,
 ) error {
-	var readLimit int64 = 5 * 1024 * 1024
+	readLimit := lib.maxArtworkFileSize
 
 	lr := &io.LimitedReader{
 		R: r,
@@ -371,6 +373,17 @@ func (lib *LocalLibrary) SaveArtistImage(
 
 	if len(buff) == 0 {
 		return NewArtworkError(errors.New("uploaded artist image is empty"))
+	}
+
+	buffReader := bytes.NewReader(buff)
+	imgCfg, _, err := image.DecodeConfig(buffReader)
+	if err != nil {
+		return NewArtworkError(fmt.Errorf("decoding image config: %w", err))
+	}
+
+	imgPixels := int64(imgCfg.Height) * int64(imgCfg.Width)
+	if imgPixels > lib.maxArtworkPixels {
+		return ErrArtworkTooBig
 	}
 
 	work := func(db *sql.DB) error {
