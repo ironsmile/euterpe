@@ -11,7 +11,7 @@ import (
 // TestBrowsingArtists adds a bunch of tracks into the database and tries
 // browsing them by different criteria.
 func TestBrowsingArtists(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -227,7 +227,7 @@ func TestBrowsingArtists(t *testing.T) {
 // TestBrowsingAlbums adds a bunch of tracks into the database and tries
 // browsing them by different criteria.
 func TestBrowsingAlbums(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -672,7 +672,7 @@ func TestBrowsingAlbums(t *testing.T) {
 // adds a few songs into the library and then tries different types of queries against
 // it through the BrowseTracks method.
 func TestBrowsingTracks(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()

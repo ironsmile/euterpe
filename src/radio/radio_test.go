@@ -18,7 +18,7 @@ import (
 
 // TestRadioManager uses the Stations interface to test operations with the manager.
 func TestRadioManager(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 
 	lib := getLibrary(ctx, t)
 	defer func() {
@@ -98,7 +98,7 @@ func TestRadioManager(t *testing.T) {
 
 // TestRadioManagerErrors checks that various errors are returned on invalid input.
 func TestRadioManagerErrors(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 
 	lib := getLibrary(ctx, t)
 	defer func() {
@@ -207,7 +207,7 @@ func TestRadioManagerFaultyDB(t *testing.T) {
 		return work(emptyDB)
 	}
 
-	ctx := context.Background()
+	ctx := t.Context()
 	playURL, _ := url.Parse("http://test-radio.example.com/play.mp3")
 	homepageURL, _ := url.Parse("http://test-radio.example.com")
 

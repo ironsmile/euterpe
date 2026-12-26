@@ -1,7 +1,6 @@
 package library
 
 import (
-	"context"
 	"testing"
 
 	"github.com/ironsmile/euterpe/src/assert"
@@ -10,7 +9,7 @@ import (
 // TestRatingOutOfBounds checks that setting ratings outside of the [0-5] interval causes
 // an error.
 func TestRatingOutOfBounds(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 
@@ -39,7 +38,7 @@ func TestRatingOutOfBounds(t *testing.T) {
 
 // TestRatingTracks checks that setting and removing ratings for tracks does work.
 func TestRatingTracks(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 
@@ -77,7 +76,7 @@ func TestRatingTracks(t *testing.T) {
 
 // TestRatingsAlbums checks that setting and removing ratings from albums work.
 func TestRatingsAlbums(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 
@@ -115,7 +114,7 @@ func TestRatingsAlbums(t *testing.T) {
 
 // TestRatingsArtists checks that setting and removing ratings for artists work.
 func TestRatingsArtists(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 

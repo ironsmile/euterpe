@@ -37,7 +37,7 @@ func TestMovingFileIntoLibrary(t *testing.T) {
 		t.Skip("skipping test in short mode.")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -79,7 +79,7 @@ func TestRemovingFile(t *testing.T) {
 		t.Fatalf("Copying file to library faild: %s", err)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -123,7 +123,7 @@ func TestAddingAndRemovingDirectory(t *testing.T) {
 		t.Fatalf("Removing directory needed for tests: %s", err)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -194,7 +194,7 @@ func TestMovingDirectory(t *testing.T) {
 		defer os.RemoveAll(movedDir)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -242,7 +242,7 @@ func TestAddingNewFile(t *testing.T) {
 		t.Skip("skipping test in short mode.")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -268,7 +268,7 @@ func TestAddingNonRelatedFile(t *testing.T) {
 		t.Skip("skipping test in short mode.")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -311,7 +311,7 @@ func TestDisablingWatcher(t *testing.T) {
 		t.Skip("skipping test in short mode.")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getLibraryDisabledWatching(ctx, t)
 	defer func() { _ = lib.Truncate() }()

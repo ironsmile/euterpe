@@ -543,7 +543,7 @@ func TestGettingSpecificData(t *testing.T) {
 
 func TestAddingNewFiles(t *testing.T) {
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	library := getLibrary(ctx, t)
 	defer func() {
@@ -618,7 +618,7 @@ func TestAddingNewFiles(t *testing.T) {
 }
 
 func TestAlbumFSPath(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	library := getLibrary(ctx, t)
 	defer func() { _ = library.Truncate() }()
@@ -646,7 +646,7 @@ func TestAlbumFSPath(t *testing.T) {
 }
 
 func TestPreAddedFiles(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	library := getLibrary(ctx, t)
 	defer func() { _ = library.Truncate() }()
@@ -699,7 +699,7 @@ func TestPreAddedFiles(t *testing.T) {
 }
 
 func TestGettingAFile(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	library := getLibrary(ctx, t)
 	defer func() { _ = library.Truncate() }()
@@ -737,7 +737,7 @@ func TestGettingAFile(t *testing.T) {
 }
 
 func TestAddingLibraryPaths(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() {
@@ -759,7 +759,7 @@ func TestAddingLibraryPaths(t *testing.T) {
 }
 
 func TestScaning(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -783,7 +783,7 @@ func TestScaning(t *testing.T) {
 // TestRescanning alters a file in the database and then does a rescan, expecting
 // its data to be synchronized back to what is on the filesystem.
 func TestRescanning(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -827,7 +827,7 @@ func TestRescanning(t *testing.T) {
 }
 
 func TestSQLInjections(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -842,7 +842,7 @@ func TestSQLInjections(t *testing.T) {
 }
 
 func TestGetAlbumFiles(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -888,7 +888,7 @@ func TestGetAlbumFiles(t *testing.T) {
 }
 
 func TestRemoveFileFunction(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getScannedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -975,7 +975,7 @@ func TestAddingManyFilesSimultaniously(t *testing.T) {
 		t.Skip("skipping test in short mode.")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -1013,7 +1013,7 @@ func TestAddingManyFilesSimultaniously(t *testing.T) {
 // This album must have the same album ID since all of the tracks are in the same
 // directory and the same album name.
 func TestAlbumsWithDifferentArtists(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -1084,7 +1084,7 @@ func TestAlbumsWithDifferentArtists(t *testing.T) {
 // are for different artists should have different IDs when the album is in a different
 // directory.
 func TestDifferentAlbumsWithTheSameName(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()
@@ -1252,7 +1252,7 @@ func TestLocalLibrarySupportedFormats(t *testing.T) {
 // TestLocalLibraryGetArtistAlbums makes sure that the LocalLibrary's GetArtistAlbums
 // returns the expected results.
 func TestLocalLibraryGetArtistAlbums(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
+	ctx, cancel := context.WithTimeout(t.Context(), testTimeout)
 	defer cancel()
 	lib := getPathedLibrary(ctx, t)
 	defer func() { _ = lib.Truncate() }()

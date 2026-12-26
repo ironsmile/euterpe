@@ -1,7 +1,6 @@
 package library
 
 import (
-	"context"
 	"testing"
 	"time"
 
@@ -13,7 +12,7 @@ import (
 // TestFavouritesTracks checks that adding and removing tracks from the list of
 // favourites works.
 func TestFavouritesTracks(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 
@@ -93,7 +92,7 @@ func TestFavouritesTracks(t *testing.T) {
 
 // TestFavouritesAlbums checks that adding albums to favourites work.
 func TestFavouritesAlbums(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 
@@ -170,7 +169,7 @@ func TestFavouritesAlbums(t *testing.T) {
 
 // TestFavouritesArtists checks that adding artists to the favourites works.
 func TestFavouritesArtists(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	lib := setUpLibForFavRatingsTesting(t)
 	defer func() { _ = lib.Truncate() }()
 

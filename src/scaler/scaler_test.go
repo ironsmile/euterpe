@@ -41,7 +41,7 @@ func TestScalerSimpleImage(t *testing.T) {
 	}
 
 	// The use the created image in order to scale it down.
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 
 	sclr := scaler.New(ctx)
@@ -67,7 +67,7 @@ func TestScalerSimpleImage(t *testing.T) {
 // TestScalingNonImageCausesAnError makes sure that trying to scale a non-image will
 // cause an error.
 func TestScalingNonImageCausesAnError(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 
 	sclr := scaler.New(ctx)
@@ -95,7 +95,7 @@ func TestScalerCancel(t *testing.T) {
 		{
 			desc: "cancelled after using its own cancel func",
 			cancelledScaler: func() scaler.Scaler {
-				sclr := scaler.New(context.Background())
+				sclr := scaler.New(t.Context())
 				sclr.Cancel()
 				return sclr
 			},
@@ -103,7 +103,7 @@ func TestScalerCancel(t *testing.T) {
 		{
 			desc: "cancelled after its context is cancelled",
 			cancelledScaler: func() scaler.Scaler {
-				ctx, cancel := context.WithCancel(context.Background())
+				ctx, cancel := context.WithCancel(t.Context())
 
 				sclr := scaler.New(ctx)
 				cancel()
@@ -119,7 +119,7 @@ func TestScalerCancel(t *testing.T) {
 			testImgStr := "not actually an image but OK"
 			testImg := bytes.NewBufferString(testImgStr)
 
-			ctx := context.Background()
+			ctx := t.Context()
 			_, err := sclr.Scale(ctx, testImg, 200)
 			if !errors.Is(err, scaler.ErrCancelled) {
 				t.Errorf("using cancelled scaler did not cause scaler.ErrCancelled")

@@ -2,7 +2,6 @@ package art_test
 
 import (
 	"bytes"
-	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -216,7 +215,7 @@ func TestClientGetArtistImage(t *testing.T) {
 	c.SetMusicBrainzAPIURL(mbrainz.URL)
 	c.SetDiscogsAPIURL(discogs.URL)
 
-	foundImage, err := c.GetArtistImage(context.Background(), artistName)
+	foundImage, err := c.GetArtistImage(t.Context(), artistName)
 
 	for _, serverError := range serverErrors {
 		t.Errorf("test server error: %s", serverError)
@@ -247,7 +246,7 @@ func TestClientGetArtistImage(t *testing.T) {
 // the Discogs client hasn't been configured.
 func TestClientNoDiscogsAuth(t *testing.T) {
 	c := art.NewClient("euterpe/testing", 0, "")
-	buff, err := c.GetArtistImage(context.Background(), "Iron Maiden")
+	buff, err := c.GetArtistImage(t.Context(), "Iron Maiden")
 
 	if !errors.Is(err, art.ErrNoDiscogsAuth) {
 		t.Errorf("Wrong error returned. Expected ErrNoDiscogsAuth, got %v", err)
@@ -495,7 +494,7 @@ func TestClientGetArtistImageErrors(t *testing.T) {
 			c.SetMusicBrainzAPIURL(mbrainz.URL)
 			c.SetDiscogsAPIURL(discogs.URL)
 
-			_, err := c.GetArtistImage(context.Background(), "does not matter")
+			_, err := c.GetArtistImage(t.Context(), "does not matter")
 			if err == nil {
 				t.Fatalf("expected some kind of error but got none")
 			}

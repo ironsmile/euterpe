@@ -4,7 +4,6 @@ import (
 	"archive/zip"
 	"bytes"
 	"compress/gzip"
-	"context"
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
@@ -55,13 +54,14 @@ func getTestFileSystems() (fs.FS, fs.FS) {
 	return os.DirFS("../../http_root"), os.DirFS("../../templates")
 }
 
-func setUpServer() *Server {
+func setUpServer(t *testing.T) *Server {
+	t.Helper()
 	var wsCfg config.Config
 	wsCfg.Listen = fmt.Sprintf("127.0.0.1:%d", testPort)
 	wsCfg.Gzip = true
 
 	httpFS, templatesFS := getTestFileSystems()
-	return NewServer(context.Background(), wsCfg, nil, httpFS, templatesFS)
+	return NewServer(t.Context(), wsCfg, nil, httpFS, templatesFS)
 }
 
 func tearDownServer(t *testing.T, srv *Server) {
@@ -140,7 +140,7 @@ func getLibraryServer(t *testing.T) (*Server, library.Library) {
 }
 
 func TestStaticFilesServing(t *testing.T) {
-	srv := setUpServer()
+	srv := setUpServer(t)
 	srv.Serve()
 	defer tearDownServer(t, srv)
 
@@ -170,7 +170,7 @@ func TestStartAndStop(t *testing.T) {
 		t.Fatalf("Something is running on testing port %d", testPort)
 	}
 
-	srv := setUpServer()
+	srv := setUpServer(t)
 	srv.Serve()
 
 	_, err = http.Get(testURL())
@@ -209,7 +209,7 @@ func TestSSL(t *testing.T) {
 	}
 
 	httpFS, templatesFS := getTestFileSystems()
-	srv := NewServer(context.Background(), wsCfg, nil, httpFS, templatesFS)
+	srv := NewServer(t.Context(), wsCfg, nil, httpFS, templatesFS)
 	srv.Serve()
 
 	defer tearDownServer(t, srv)
@@ -237,7 +237,7 @@ func TestUserAuthentication(t *testing.T) {
 	}
 
 	httpFS, templatesFS := getTestFileSystems()
-	srv := NewServer(context.Background(), wsCfg, nil, httpFS, templatesFS)
+	srv := NewServer(t.Context(), wsCfg, nil, httpFS, templatesFS)
 	srv.Serve()
 	defer tearDownServer(t, srv)
 
@@ -309,7 +309,7 @@ func TestSearchUrl(t *testing.T) {
 	wsCfg.Listen = fmt.Sprintf("127.0.0.1:%d", testPort)
 
 	httpFS, templatesFS := getTestFileSystems()
-	srv := NewServer(context.Background(), wsCfg, lib, httpFS, templatesFS)
+	srv := NewServer(t.Context(), wsCfg, lib, httpFS, templatesFS)
 	srv.Serve()
 	defer tearDownServer(t, srv)
 
@@ -413,7 +413,7 @@ func TestGetFileURL(t *testing.T) {
 	defer func() { _ = lib.Truncate() }()
 	defer tearDownServer(t, srv)
 
-	found := lib.Search(context.Background(), library.SearchArgs{Query: "Buggy Bugoff"})
+	found := lib.Search(t.Context(), library.SearchArgs{Query: "Buggy Bugoff"})
 
 	if len(found) != 1 {
 		t.Fatalf("Problem finding Buggy Bugoff test track")
@@ -504,7 +504,7 @@ func TestGzipEncoding(t *testing.T) {
 	wsCfg.Gzip = true
 	httpFS, templatesFS := getTestFileSystems()
 
-	srv := NewServer(context.Background(), wsCfg, nil, httpFS, templatesFS)
+	srv := NewServer(t.Context(), wsCfg, nil, httpFS, templatesFS)
 	srv.Serve()
 
 	tests := [][2]string{
@@ -518,7 +518,7 @@ func TestGzipEncoding(t *testing.T) {
 	tearDownServer(t, srv)
 
 	wsCfg.Gzip = false
-	srv = NewServer(context.Background(), wsCfg, nil, httpFS, templatesFS)
+	srv = NewServer(t.Context(), wsCfg, nil, httpFS, templatesFS)
 	srv.Serve()
 	defer tearDownServer(t, srv)
 
@@ -536,7 +536,7 @@ func TestFileNameHeaders(t *testing.T) {
 	defer func() { _ = lib.Truncate() }()
 	defer tearDownServer(t, srv)
 
-	found := lib.Search(context.Background(), library.SearchArgs{Query: "Buggy Bugoff"})
+	found := lib.Search(t.Context(), library.SearchArgs{Query: "Buggy Bugoff"})
 
 	if len(found) != 1 {
 		t.Fatalf("Problem finding Buggy Bugoff test track")

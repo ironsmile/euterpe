@@ -2,7 +2,6 @@ package art_test
 
 import (
 	"bytes"
-	"context"
 	"errors"
 	"fmt"
 	"net/http"
@@ -107,7 +106,7 @@ func TestClientGetFrontImage(t *testing.T) {
 	// tests.
 	artCli.SetDiscogsAPIURL(mbrainz.URL)
 
-	ctx := context.Background()
+	ctx := t.Context()
 	img, err := artCli.GetFrontImage(ctx, artistName, releaseName)
 
 	for _, se := range serverErrors {
@@ -248,7 +247,7 @@ func TestClientGetFrontImageErrors(t *testing.T) {
 	// tests.
 	artCli.SetDiscogsAPIURL(mbrainz.URL)
 
-	ctx := context.Background()
+	ctx := t.Context()
 
 	// Check when there are no releases with at least min score.
 	originalMinScore := artCli.MinScore

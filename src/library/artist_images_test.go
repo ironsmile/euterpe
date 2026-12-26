@@ -24,7 +24,7 @@ func TestLocalLibraryFindAndSaveArtistImage(t *testing.T) {
 		bigImage       = []byte("big-image-is-really-bigger-than-the-small")
 		secondBigImage = []byte("second-artist-original-image")
 		smallImage     = []byte("small-image")
-		ctx            = context.Background()
+		ctx            = t.Context()
 		mediaFile      = MockMedia{
 			artist: "Testy Testov",
 			album:  "The Test Strikes Back",
@@ -212,7 +212,7 @@ func assertArtistImage(
 	size ImageSize,
 	expectedImage []byte,
 ) {
-	ctx := context.Background()
+	ctx := t.Context()
 
 	foundImg, err := lib.FindAndSaveArtistImage(ctx, artistID, size)
 	if err != nil {

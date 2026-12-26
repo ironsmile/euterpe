@@ -1,7 +1,6 @@
 package art
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -106,7 +105,7 @@ func TestClientGettingMusicBrainzAristIDs(t *testing.T) {
 			c := NewClient("user-agent/testing", 0, "")
 			c.musicBrainzAPIHost = mbrainz.URL
 
-			_, err := c.getMusicBrainzArtistID(context.Background(), "does not matter")
+			_, err := c.getMusicBrainzArtistID(t.Context(), "does not matter")
 			test.inspectErr(t, err)
 		})
 	}
