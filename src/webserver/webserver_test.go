@@ -97,10 +97,12 @@ func getProjectRoot() (string, error) {
 
 func getLibraryServer(t *testing.T) (*Server, library.Library) {
 	projRoot, _ := getProjectRoot()
+	testCfg := config.GetDefault()
 
 	sqlsFS := os.DirFS("../../sqls")
 	lib, err := library.NewLocalLibrary(
-		context.TODO(),
+		t.Context(),
+		testCfg,
 		library.SQLiteMemoryFile,
 		sqlsFS,
 	)
@@ -126,7 +128,7 @@ func getLibraryServer(t *testing.T) (*Server, library.Library) {
 
 	httpFS, templatesFS := getTestFileSystems()
 	srv := NewServer(
-		context.Background(),
+		t.Context(),
 		wsCfg,
 		lib,
 		httpFS,
@@ -280,9 +282,15 @@ func TestUserAuthentication(t *testing.T) {
 
 func TestSearchUrl(t *testing.T) {
 	projRoot, _ := getProjectRoot()
+	testCfg := config.GetDefault()
 
 	sqlsFS := os.DirFS("../../sqls")
-	lib, _ := library.NewLocalLibrary(context.TODO(), library.SQLiteMemoryFile, sqlsFS)
+	lib, _ := library.NewLocalLibrary(
+		t.Context(),
+		testCfg,
+		library.SQLiteMemoryFile,
+		sqlsFS,
+	)
 	err := lib.Initialize()
 
 	if err != nil {

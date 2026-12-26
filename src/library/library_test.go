@@ -18,6 +18,7 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 
 	"github.com/ironsmile/euterpe/src/assert"
+	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/helpers"
 )
 
@@ -53,7 +54,8 @@ func getTestLibraryPath() (string, error) {
 
 // It is the caller's responsibility to remove the library SQLite database file
 func getLibrary(ctx context.Context, t *testing.T) *LocalLibrary {
-	lib, err := NewLocalLibrary(ctx, SQLiteMemoryFile, getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
 
 	if err != nil {
 		t.Fatal(err.Error())
@@ -87,7 +89,8 @@ func getPathedLibrary(ctx context.Context, t *testing.T) *LocalLibrary {
 
 	testLibraryPath := filepath.Join(projRoot, "test_files", "library")
 
-	lib, err := NewLocalLibrary(ctx, SQLiteMemoryFile, getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
 
 	if err != nil {
 		t.Fatal(err)
@@ -137,7 +140,8 @@ func TestInitialize(t *testing.T) {
 		t.Fatalf("Error creating temporary library: %s", err)
 	}
 
-	lib, err := NewLocalLibrary(context.Background(), libDB.Name(), getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(t.Context(), testCfg, libDB.Name(), getTestMigrationFiles())
 
 	if err != nil {
 		t.Fatal(err)
@@ -194,7 +198,8 @@ func TestTruncate(t *testing.T) {
 		t.Fatalf("Error creating temporary library: %s", err)
 	}
 
-	lib, err := NewLocalLibrary(context.TODO(), libDB.Name(), getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(t.Context(), testCfg, libDB.Name(), getTestMigrationFiles())
 
 	if err != nil {
 		t.Fatal(err)

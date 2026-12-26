@@ -161,13 +161,11 @@ func getLibrary(
 ) (*library.LocalLibrary, error) {
 
 	dbPath := helpers.AbsolutePath(cfg.SqliteDatabase, userPath)
-	lib, err := library.NewLocalLibrary(ctx, dbPath, sqlFilesFS)
+	lib, err := library.NewLocalLibrary(ctx, cfg, dbPath, sqlFilesFS)
 
 	if err != nil {
 		return nil, err
 	}
-
-	lib.ScanConfig = cfg.LibraryScan
 
 	err = lib.Initialize()
 

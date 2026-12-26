@@ -189,6 +189,11 @@ func userConfigExists(appfs afero.Fs) bool {
 	return !st.IsDir()
 }
 
+// GetDefault returns the default configuration.
+func GetDefault() Config {
+	return defaultConfig
+}
+
 // copyDefaultOverUser will create (or replace if neccessery) the user configuration
 // using the default config new config.
 func copyDefaultOverUser(appfs afero.Fs) error {

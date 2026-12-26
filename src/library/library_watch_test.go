@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/helpers"
 )
 
@@ -349,7 +350,8 @@ func getLibraryDisabledWatching(ctx context.Context, t *testing.T) *LocalLibrary
 
 	testLibraryPath := filepath.Join(projRoot, "test_files", "library")
 
-	lib, err := NewLocalLibrary(ctx, SQLiteMemoryFile, getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
 	if err != nil {
 		t.Fatal(err)
 	}

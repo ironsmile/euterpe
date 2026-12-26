@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/ironsmile/euterpe/src/art/artfakes"
+	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/scaler/scalerfakes"
 )
 
@@ -244,8 +245,9 @@ func TestFavouritesArtists(t *testing.T) {
 // setUpLibForFavRatingsTesting returns a library which already has some media files
 // included. It is suitable for testing of the favourites and ratings.
 func setUpLibForFavRatingsTesting(t *testing.T) *LocalLibrary {
-	ctx := context.Background()
-	lib, err := NewLocalLibrary(ctx, SQLiteMemoryFile, getTestMigrationFiles())
+	ctx := t.Context()
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
 	if err != nil {
 		t.Fatal(err.Error())
 	}

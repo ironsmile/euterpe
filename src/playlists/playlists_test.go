@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/ironsmile/euterpe/src/assert"
+	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/helpers"
 	"github.com/ironsmile/euterpe/src/library"
 	"github.com/ironsmile/euterpe/src/playlists"
@@ -337,7 +338,8 @@ func getTestMigrationFiles() fs.FS {
 // It is the caller's responsibility to remove the library SQLite database file
 func getLibrary(ctx context.Context, t *testing.T) *library.LocalLibrary {
 	migrationsFS := getTestMigrationFiles()
-	lib, err := library.NewLocalLibrary(ctx, library.SQLiteMemoryFile, migrationsFS)
+	testCfg := config.GetDefault()
+	lib, err := library.NewLocalLibrary(ctx, testCfg, library.SQLiteMemoryFile, migrationsFS)
 	if err != nil {
 		t.Fatal(err.Error())
 	}

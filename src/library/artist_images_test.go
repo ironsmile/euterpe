@@ -12,6 +12,7 @@ import (
 
 	"github.com/ironsmile/euterpe/src/art"
 	"github.com/ironsmile/euterpe/src/art/artfakes"
+	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/scaler/scalerfakes"
 )
 
@@ -33,7 +34,8 @@ func TestLocalLibraryFindAndSaveArtistImage(t *testing.T) {
 		}
 	)
 
-	lib, err := NewLocalLibrary(ctx, SQLiteMemoryFile, getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
 	if err != nil {
 		t.Fatal(err.Error())
 	}

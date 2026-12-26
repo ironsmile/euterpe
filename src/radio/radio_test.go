@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/ironsmile/euterpe/src/config"
 	"github.com/ironsmile/euterpe/src/library"
 	"github.com/ironsmile/euterpe/src/radio"
 	"github.com/mattn/go-sqlite3"
@@ -290,7 +291,13 @@ func getTestMigrationFiles() fs.FS {
 
 // It is the caller's responsibility to remove the library SQLite database file
 func getLibrary(ctx context.Context, t *testing.T) *library.LocalLibrary {
-	lib, err := library.NewLocalLibrary(ctx, library.SQLiteMemoryFile, getTestMigrationFiles())
+	testCfg := config.GetDefault()
+	lib, err := library.NewLocalLibrary(
+		ctx,
+		testCfg,
+		library.SQLiteMemoryFile,
+		getTestMigrationFiles(),
+	)
 	if err != nil {
 		t.Fatal(err.Error())
 	}

@@ -1,20 +1,22 @@
 package library
 
 import (
-	"context"
 	"path/filepath"
 	"sync"
 	"testing"
 	"testing/fstest"
 	"time"
+
+	"github.com/ironsmile/euterpe/src/config"
 )
 
 // TestLocalLibraryCleanup inserts dangling albums and artists and checks that they
 // are deleted as part of the clean-up.
 func TestLocalLibraryCleanup(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
+	testCfg := config.GetDefault()
 
-	lib, err := NewLocalLibrary(ctx, SQLiteMemoryFile, getTestMigrationFiles())
+	lib, err := NewLocalLibrary(ctx, testCfg, SQLiteMemoryFile, getTestMigrationFiles())
 	if err != nil {
 		t.Fatal(err.Error())
 	}

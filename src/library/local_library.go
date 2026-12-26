@@ -1583,6 +1583,7 @@ func (lib *LocalLibrary) scaleImage(
 // child context.
 func NewLocalLibrary(
 	ctx context.Context,
+	cfg config.Config,
 	databasePath string,
 	sqlFilesFS fs.FS,
 ) (*LocalLibrary, error) {
@@ -1590,6 +1591,7 @@ func NewLocalLibrary(
 	lib.database = databasePath
 	lib.sqlFilesFS = sqlFilesFS
 	lib.fs = &osFS{}
+	lib.ScanConfig = cfg.LibraryScan
 
 	libContext, cancelFunc := context.WithCancel(ctx)
 
