@@ -67,7 +67,7 @@ var (
 	// ErrArtistNotFound is returned when no artist could be found for particular operation.
 	ErrArtistNotFound = fmt.Errorf("artist: %w", ErrNotFound)
 
-	// ErrArtworkNotFound is returned when no artwork can be found for particular album.
+	// ErrArtworkNotFound is returned when no artwork can be found for particular entity.
 	ErrArtworkNotFound = NewArtworkError(fmt.Errorf("artwork: %w", ErrNotFound))
 
 	// ErrCachedArtworkNotFound is returned when the database has been queried and
