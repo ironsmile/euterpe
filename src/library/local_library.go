@@ -323,6 +323,9 @@ func (lib *LocalLibrary) SearchAlbums(ctx context.Context, args SearchArgs) []Al
 
 			output = append(output, res)
 		}
+		if err := rows.Err(); err != nil {
+			log.Printf("Error after reading rows for albums search: %s\n", err)
+		}
 
 		return nil
 	}
@@ -391,6 +394,9 @@ func (lib *LocalLibrary) SearchArtists(ctx context.Context, args SearchArgs) []A
 			}
 
 			output = append(output, res)
+		}
+		if err := rows.Err(); err != nil {
+			log.Printf("Error after reading rows for artist search: %s\n", err)
 		}
 
 		return nil
@@ -796,9 +802,13 @@ func (lib *LocalLibrary) GetArtistAlbums(
 
 			albums = append(albums, res)
 		}
+		if err := rows.Err(); err != nil {
+			return fmt.Errorf("error reading result GetArtistAlbums rows: %w", err)
+		}
 
 		return nil
 	}
+
 	if err := lib.ExecuteDBJobAndWait(work); err != nil {
 		log.Printf("Error executing get artist albums db work: %s", err)
 		return albums
@@ -1217,7 +1227,7 @@ func (lib *LocalLibrary) GetAlbumFSPathByName(albumName string) ([]string, error
 	var paths []string
 
 	work := func(db *sql.DB) error {
-		row, err := db.Query(`
+		rows, err := db.Query(`
 			SELECT
 				fs_path
 			FROM
@@ -1229,14 +1239,17 @@ func (lib *LocalLibrary) GetAlbumFSPathByName(albumName string) ([]string, error
 			return err
 		}
 
-		defer row.Close() //nolint:errcheck
+		defer rows.Close() //nolint:errcheck
 
 		var albumPath string
-		for row.Next() {
-			if err := row.Scan(&albumPath); err != nil {
+		for rows.Next() {
+			if err := rows.Scan(&albumPath); err != nil {
 				return err
 			}
 			paths = append(paths, albumPath)
+		}
+		if err := rows.Err(); err != nil {
+			return err
 		}
 
 		return nil

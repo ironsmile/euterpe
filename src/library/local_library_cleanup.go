@@ -87,6 +87,9 @@ func (lib *LocalLibrary) cleanupTracks() {
 				}
 				tracks = append(tracks, tr)
 			}
+			if err := rows.Err(); err != nil {
+				log.Printf("Error after scanning during track cleanup: %s", err)
+			}
 
 			return nil
 		}
@@ -145,6 +148,9 @@ func (lib *LocalLibrary) cleanupAlbums() {
 				}
 				albumIDs = append(albumIDs, albumID)
 			}
+			if err := rows.Err(); err != nil {
+				log.Printf("Error after scanning during album cleanup: %s", err)
+			}
 
 			return nil
 		}
@@ -200,6 +206,9 @@ func (lib *LocalLibrary) cleanupArtists() {
 					continue
 				}
 				artistIDs = append(artistIDs, artistID)
+			}
+			if err := rows.Err(); err != nil {
+				log.Printf("Error after scanning during artist cleanup: %s", err)
 			}
 
 			return nil

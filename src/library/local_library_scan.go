@@ -184,9 +184,13 @@ func (lib *LocalLibrary) getMediaFilenames(
 			var path string
 			if err := rows.Scan(&path); err != nil {
 				log.Printf("error scanning: %s\n", err)
+				continue
 			}
 
 			files = append(files, path)
+		}
+		if err := rows.Err(); err != nil {
+			log.Printf("error after scanning: %s\n", err)
 		}
 
 		return nil

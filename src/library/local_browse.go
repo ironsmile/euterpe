@@ -123,6 +123,9 @@ func (lib *LocalLibrary) BrowseArtists(args BrowseArgs) ([]Artist, int) {
 
 			output = append(output, res)
 		}
+		if err := rows.Err(); err != nil {
+			return fmt.Errorf("error after scanning the database: %w", err)
+		}
 
 		return nil
 	}
@@ -305,6 +308,9 @@ func (lib *LocalLibrary) BrowseAlbums(args BrowseArgs) ([]Album, int) {
 			}
 
 			output = append(output, res)
+		}
+		if err := rows.Err(); err != nil {
+			return fmt.Errorf("error after scanning the database rows: %w", err)
 		}
 
 		return nil
