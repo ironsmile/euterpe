@@ -1,5 +1,23 @@
 # Change Log
 
+## v1.6.5 - 2026-12-28
+
+This version fixes a couple of bugs and introduces two new configuration options.
+
+**Bugfixes**
+
+* Highly compressed images which may expand to a lot of memory during serving their thumbnails are now rejected. Malicious users will not be able to upload such images any more.
+* Redirection to external URLs on successful login is no longer possible. This could've happened if someone used a maliciously crafted URL for login into the Euterpe's web interface.
+
+**New Configuration**
+
+The new configuration JSON properties are:
+
+* `max_artwork_upload_size` - The maximum allowed file size for uploaded artwork. Defaults to 5MB when not set.
+* `max_artwork_pixels` - The maximum number of pixels allowed for uploaded artwork. This is the height of images multiplied by their width. When not set defaults to 16 megapixels which is equivalent to an image with dimensions 4096x4096.
+
+The actual defaults may change in the future but they will be kept reasonable. Euterpe administrators don't have to set them explicitly unless they have a compelling reason to do so. For example, lowering the limits may be useful when running the server on constrained hardware.
+
 ## v1.6.4 - 2026-11-25
 
 This version updates dependencies which have been discovered to have security vulnerabilities.
