@@ -218,7 +218,15 @@ When started for the first time Euterpe will create one for you. Here is an exam
 
     // If set to true, logs will include a line for every HTTP request handled by the
     // server.
-    "access_log": false
+    "access_log": false,
+
+    // The maximum allowed file size for uploaded artwork. Defaults to 5MB when not set.
+    "max_artwork_upload_size": 634880,
+
+    // The maximum number of pixels allowed for uploaded artwork. This is the height of
+    // images multiplied by their width. When not set defaults to 16 megapixels which is
+    // equivalent to an image with dimensions 4096x4096.
+    "max_artwork_pixels": 16777216
 }
 ```
 
