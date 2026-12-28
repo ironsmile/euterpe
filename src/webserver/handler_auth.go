@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -20,10 +21,10 @@ const (
 // to do the authentication and then pass the work to the Handler it wraps around.
 // Possible methods for authentication:
 //
-//  * Basic Auth with the username and password
-//  * Authorization Bearer JWT token
-//  * JWT token in a session cookie
-//  * JWT token as a query string
+//   - Basic Auth with the username and password
+//   - Authorization Bearer JWT token
+//   - JWT token in a session cookie
+//   - JWT token as a query string
 //
 // Basic auth is preserved for backward compatibility. Needless to say, it so not
 // a preferred method for authentication.
@@ -73,11 +74,11 @@ func (hl *AuthHandler) challengeAuthentication(
 ) error {
 	accepts := strings.Split(req.Header.Get("Accept"), ",")
 
-	if contains(accepts, "text/html") {
+	if slices.Contains(accepts, "text/html") {
 		return hl.redirectToLogin(writer, req)
 	}
 
-	if contains(accepts, "application/json") {
+	if slices.Contains(accepts, "application/json") {
 		writer.Header().Set("Content-Type", "application/json; charset=utf8")
 		writer.WriteHeader(http.StatusUnauthorized)
 		_, _ = writer.Write([]byte(authRequiredJSON))
@@ -125,12 +126,12 @@ func (hl *AuthHandler) authenticated(r *http.Request) bool {
 
 	authHeader := r.Header.Get("Authorization")
 
-	if strings.HasPrefix(authHeader, "Bearer ") {
-		return hl.withJWT(strings.TrimPrefix(authHeader, "Bearer "))
+	if token, ok := strings.CutPrefix(authHeader, "Bearer "); ok {
+		return hl.withJWT(token)
 	}
 
-	if strings.HasPrefix(authHeader, "Basic ") {
-		return hl.withBasicAuth(strings.TrimPrefix(authHeader, "Basic "))
+	if encodedAuth, ok := strings.CutPrefix(authHeader, "Basic "); ok {
+		return hl.withBasicAuth(encodedAuth)
 	}
 
 	if cookie, err := r.Cookie(sessionCookieName); err == nil {
@@ -173,14 +174,4 @@ func (hl *AuthHandler) withJWT(token string) bool {
 
 	_, err := jwt.Verify([]byte(token), alg, &jot, validatePayload)
 	return err == nil
-}
-
-func contains(haystack []string, needle string) bool {
-	for _, hay := range haystack {
-		if hay == needle {
-			return true
-		}
-	}
-
-	return false
 }
