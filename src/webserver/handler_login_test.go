@@ -55,10 +55,33 @@ func TestLoginHandlerSuccessful(t *testing.T) {
 
 			expectedReturnTo: "/a/return-to",
 		},
+		{
+			desc:    "protocol-relative attempt to redirect to external domain",
+			url:     "/?return_to=//example.com",
+			reqUser: cfg.User,
+			reqPass: cfg.Password,
+
+			expectedReturnTo: "/",
+		},
+		{
+			desc:    "backslash attempt to redirect to external domain",
+			url:     `/?return_to=/\example.com`,
+			reqUser: cfg.User,
+			reqPass: cfg.Password,
+
+			expectedReturnTo: "/",
+		},
+		{
+			desc:    "full URL in return_to",
+			url:     `/?return_to=https://example.com`,
+			reqUser: cfg.User,
+			reqPass: cfg.Password,
+
+			expectedReturnTo: "/",
+		},
 	}
 
 	for _, test := range tests {
-		test := test
 		t.Run(test.desc, func(t *testing.T) {
 			h := webserver.NewLoginHandler(cfg)
 

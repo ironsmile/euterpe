@@ -36,10 +36,7 @@ func NewLoginHandler(auth config.Auth) http.Handler {
 }
 
 func (h *loginHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	returnTo := r.URL.Query().Get(returnToQueryParam)
-	if !strings.HasPrefix(returnTo, "/") {
-		returnTo = "/"
-	}
+	returnTo := ensureRelative(r.URL.Query().Get(returnToQueryParam))
 
 	user := r.PostFormValue("username")
 	pass := r.PostFormValue("password")
@@ -112,4 +109,18 @@ func (h *loginHandler) respondCorrect(
 
 	w.Header().Set("Location", returnTo)
 	w.WriteHeader(http.StatusFound)
+}
+
+// ensureRelative always returns a relative URL path. Thus preventing redirection to
+// anything external.
+func ensureRelative(val string) string {
+	if strings.HasPrefix(val, "//") || strings.HasPrefix(val, `/\`) {
+		return "/"
+	}
+
+	if !strings.HasPrefix(val, "/") {
+		return "/"
+	}
+
+	return "/" + strings.TrimLeft(val, `/\`)
 }
